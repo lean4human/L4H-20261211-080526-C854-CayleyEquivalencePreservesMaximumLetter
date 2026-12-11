@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Cayley permutation is a word of positive integers in which the set of letters is an initial interval. A nonempty word with maximum $k$ therefore uses exactly the letters $1,\\ldots,k$. We assign maximum zero to the empty word.",
+      "id": "cayley-words-and-maxima",
+      "lean_fragment": "  let CayleyWord : ℕ → Type :=\n    fun n => Σ k : ℕ, {w : Fin n → Fin k // Function.Surjective w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p=p_1\\cdots p_m$ and $w=w_1\\cdots w_n$. The host $w$ contains the pattern $p$ if there are positions $1\\le i_1<\\cdots<i_m\\le n$ such that for every $1\\le a<b\\le m$ both equivalences hold.\n$$\nw_{i_a}<w_{i_b}\\iff p_a<p_b,\\qquad\nw_{i_a}=w_{i_b}\\iff p_a=p_b.\n$$\nThe host avoids $p$ if no such selection of positions exists.",
+      "id": "scattered-occurrence-and-avoidance",
+      "lean_fragment": "      ¬ ∃ positions : Fin m → Fin n,\n        StrictMono positions ∧\n          ∀ i j : Fin m, i < j →\n            ((w.2.1 (positions i) < w.2.1 (positions j) ↔ p.2.1 i < p.2.1 j) ∧\n             (w.2.1 (positions i) = w.2.1 (positions j) ↔ p.2.1 i = p.2.1 j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Cayley pattern $p$ and each nonnegative integer $n$, let $A_p(n)$ be the total number of length-$n$ Cayley permutations that avoid $p$, counting hosts of every possible maximum.",
+      "id": "total-avoider-cardinality",
+      "lean_fragment": "  let avoiderCount (m n : ℕ) (p : CayleyWord m) : ℕ :=\n    Nat.card {w : CayleyWord n //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $m$ and every pair of Cayley patterns $p,q$ of length $m$, does the following implication hold?\n$$\n\\bigl(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ A_p(n)=A_q(n)\\bigr)\n\\ \\Longrightarrow\\ \\max(p)=\\max(q).\n$$",
+      "id": "equal-length-universal-implication",
+      "lean_fragment": "  ∀ (m : ℕ) (p q : CayleyWord m),\n    (∀ n : ℕ, avoiderCount m n p = avoiderCount m n q) → p.1 = q.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-912d27547cac3709b6508d33b4420d7f0c2f5a41",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes Cayley words, scattered pattern occurrence, and total avoidance counts, then states the conjectured implication as a single proposition.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst, and Hannah Golab posed the conjecture in their joint paper. They proved that the maxima agree under the stronger assumption of equal counts separately at each exact host maximum and length.",
+      "motivation": "For Cayley patterns of a common length, the conjecture asks whether the complete sequence of avoidance totals determines the largest letter in the pattern.",
+      "statement": "For a Cayley pattern $p$ and each nonnegative integer $n$, let $A_p(n)$ be the total number of length-$n$ Cayley permutations that avoid $p$, counting hosts of every possible maximum.\n\nFor every nonnegative integer $m$ and every pair of Cayley patterns $p,q$ of length $m$, does the following implication hold?\n$$\n\\bigl(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ A_p(n)=A_q(n)\\bigr)\n\\ \\Longrightarrow\\ \\max(p)=\\max(q).\n$$",
+      "title": "Does Cayley equivalence preserve the largest pattern letter?"
+    },
+    "zh": {
+      "contribution": "形式命题定义了 Cayley 排列、按相对次序和相等关系匹配的子序列出现，以及对所有宿主最大字母汇总的规避数，并陈述论文所问的蕴含。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 和 Hannah Golab 在合著论文中提出该猜想。他们证明，若按宿主长度和确切最大字母分别统计的规避数始终相等，两个模式的最大字母就相同。",
+      "motivation": "该猜想询问，对长度相同的 Cayley 模式，能否通过各个宿主长度的规避总数确定模式的最大字母。",
+      "statement": "给定 Cayley 模式 $p$ 和非负整数 $n$，令 $A_p(n)$ 为长度为 $n$ 且规避 $p$ 的 Cayley 排列总数，计入所有可能的宿主最大字母。\n\n对任意非负整数 $m$ 和任意一对长度均为 $m$ 的 Cayley 模式 $p,q$，下列蕴含是否成立？\n$$\n\\bigl(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ A_p(n)=A_q(n)\\bigr)\n\\ \\Longrightarrow\\ \\max(p)=\\max(q).\n$$",
+      "title": "Cayley 等价是否保持模式的最大字母？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080526-C854-CayleyEquivalencePreservesMaximumLetter",
+  "review_scope": {
+    "boundary_cases": "At length zero the sole Cayley word has maximum zero. Every host contains the empty pattern, and the empty host avoids each nonempty pattern.",
+    "correspondence": {
+      "conclusion": "The largest letters of the two patterns are equal. The conclusion is expressed by equality of their alphabet size projections.",
+      "correspondence": "Shift the finite labels up by one to recover positive letters and positions. The finite avoider subtype counts the same hosts as the paper.",
+      "definitions": "Section Three gives packed positive words. Section Four gives occurrence by an order isomorphic subsequence, avoidance by absence of occurrence, and equivalence by total avoidance counts.",
+      "hypotheses": "Both patterns have the same natural length. Their total avoidance counts agree for every nonnegative host length.",
+      "reviewer": "site-review-b-ZAQn2KZnpUvj4H0FoKZOu6ItznCyfBCfXIjyKpYWI",
+      "scope": "The target formalizes the independently stated Conjecture Eight dot Seven in the journal version. The paper’s exact maximum result and its adjacent inequality conjecture have separate scopes.",
+      "source_statement": "Conjecture Eight dot Seven on printed page 296 asks whether Cayley equivalent patterns have the same maximum. The preceding page’s preamble specifies the common length."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. Its mathematical ingredients are finite ordinals, surjectivity, strictly monotone maps, and natural cardinality.",
+    "domains": "Pattern lengths and host lengths are natural numbers. Each word uses all letters of one finite initial interval.",
+    "nonvacuity": "Every natural length has a Cayley word and each diagonal pair satisfies the premise. Every avoider cardinality belongs to a finite type because its alphabet size is bounded by its length.",
+    "preparer": "site-publication-912d27547cac3709b6508d33b4420d7f0c2f5a41",
+    "reviewer": "site-review-b-ZAQn2KZnpUvj4H0FoKZOu6ItznCyfBCfXIjyKpYWI",
+    "source_sha256": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e",
+    "target_digest": "7db781aac73b3cf7b35a1d88d37fa92606a09535c9bad19003e28edc6f338164"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Section Eight, Conjecture Eight dot Seven, printed page 296. See the preamble on printed page 295 for the common pattern length.",
+    "path": "README.md",
+    "prior_credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst, and Hannah Golab posed this conjecture in their joint paper. They also proved on printed page 295 that equality of the avoider counts for every exact host maximum at every host length forces the two pattern maxima to agree.",
+    "revision": "912d27547cac3709b6508d33b4420d7f0c2f5a41",
+    "sha256": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e"
+  },
+  "source_digest": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e",
+  "sources": {
+    "README.md": {
+      "sha256": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let CayleyWord : ℕ → Type :=\n    fun n => Σ k : ℕ, {w : Fin n → Fin k // Function.Surjective w}\n  let avoiderCount (m n : ℕ) (p : CayleyWord m) : ℕ :=\n    Nat.card {w : CayleyWord n //\n      ¬ ∃ positions : Fin m → Fin n,\n        StrictMono positions ∧\n          ∀ i j : Fin m, i < j →\n            ((w.2.1 (positions i) < w.2.1 (positions j) ↔ p.2.1 i < p.2.1 j) ∧\n             (w.2.1 (positions i) = w.2.1 (positions j) ↔ p.2.1 i = p.2.1 j))}\n  ∀ (m : ℕ) (p q : CayleyWord m),\n    (∀ n : ℕ, avoiderCount m n p = avoiderCount m n q) → p.1 = q.1\n",
+    "state": "preparing",
+    "target_digest": "7db781aac73b3cf7b35a1d88d37fa92606a09535c9bad19003e28edc6f338164"
+  },
+  "target_id": "proposition"
+}
