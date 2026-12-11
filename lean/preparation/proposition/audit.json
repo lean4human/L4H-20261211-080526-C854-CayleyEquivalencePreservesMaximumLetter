@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero admits one word at alphabet size zero. A positive length admits no function into an empty alphabet and no surjection onto an alphabet larger than the length.",
+      "clause": "cayley-words-and-maxima",
+      "conclusion": "The first projection is the largest positive letter of each nonempty word and is the agreed value zero for the empty word.",
+      "definitions": "Adding one to a Fin letter gives the corresponding positive letter. A surjection uses every letter of the initial interval, and its size is the first projection.",
+      "dependencies": "The representation uses Mathlib finite ordinals, a dependent sum, and a subtype defined by surjectivity.",
+      "hypotheses": "Surjectivity is exactly the requirement that every letter up to the maximum is present. A finite surjection forces the alphabet size to be at most the length.",
+      "nonvacuity": "The empty word realizes length zero, and the word consisting entirely of the letter one realizes every positive length.",
+      "quantifiers": "The definition applies at every natural length, and the dependent sum ranges over every natural alphabet size.",
+      "scope_and_credit": "The journal defines Cayley permutations in Section Three on printed page 278. The zero value makes the maximum total at the empty word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty position map is an occurrence of the empty pattern. If the host is shorter than a nonempty pattern, no increasing position map exists.",
+      "clause": "scattered-occurrence-and-avoidance",
+      "conclusion": "The host is an avoider precisely when there is no position map satisfying both order equivalences on every increasing pair.",
+      "definitions": "Strict monotonicity gives a strictly increasing subsequence. The two equivalences preserve and reflect strict order and equality of the selected letters.",
+      "dependencies": "Finite ordinals supply total orders on positions and letters. Trichotomy and the two biconditionals also determine each reversed strict comparison.",
+      "hypotheses": "The pattern and host are Cayley words. The source uses arbitrary increasing positions, allowing gaps, and Lean enforces exactly that relation.",
+      "nonvacuity": "A nonempty pattern occurs in itself via the identity position map. An empty host avoids each nonempty pattern.",
+      "quantifiers": "Containment existentially chooses a map of pattern positions to host positions, then tests every increasing pair of pattern positions.",
+      "scope_and_credit": "Section Four on printed page 280 gives the scattered containment definition and defines avoidance as its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is zero for an empty pattern. At host length zero with a nonempty pattern it is one, contributed by the empty word.",
+      "clause": "total-avoider-cardinality",
+      "conclusion": "The resulting natural number is the total length specific avoidance count, which is the cardinality used to define Cayley equivalence.",
+      "definitions": "Natural cardinality is taken over the subtype of length indexed Cayley hosts that avoid the given pattern, including every possible host maximum.",
+      "dependencies": "The avoider subtype combines the packed word representation and occurrence predicate. Surjectivity gives each host a unique exact maximum.",
+      "hypotheses": "Each host enters with its exact alphabet size and must satisfy avoidance. The only size bound follows from the existence of its surjection.",
+      "nonvacuity": "Alphabet size is at most host length, and there are finitely many maps for each size, so natural cardinality counts a genuinely finite set.",
+      "quantifiers": "For each pattern length and pattern, the count is defined for every natural host length and includes all feasible host alphabet sizes.",
+      "scope_and_credit": "Section Four on printed page 280 defines the avoider class. Section Eight on printed page 293 distinguishes its total count from each exact maximum count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At pattern length zero both patterns are the unique empty word and their maxima are zero. The length one case likewise has only one pattern.",
+      "clause": "equal-length-universal-implication",
+      "conclusion": "The single forward implication asks for equality of the largest letter in the two patterns once their total avoidance counts agree at every length.",
+      "definitions": "Cayley equivalence is equality of total avoider counts at every host length. The projections in the conclusion are the pattern maxima.",
+      "dependencies": "The conclusion uses the alphabet size projection. The antecedent uses the total avoider count arising from scattered containment and its negation.",
+      "hypotheses": "The shared type for both patterns encodes the preamble’s equal length condition. The implication assumes all length totals agree.",
+      "nonvacuity": "Coincident patterns satisfy the antecedent. At length two the words with one and two distinct letters both occur among the quantified patterns.",
+      "quantifiers": "Every natural common pattern length and every ordered pair of Cayley patterns of that length are universally quantified. The antecedent quantifies over every natural host length.",
+      "scope_and_credit": "The four journal authors ask this implication in Conjecture Eight dot Seven. On the preceding page their written result uses equality at each exact host maximum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8cf62fb4a1399b97622b5ae0994f6e5ab66125fa508281de2eefd117e08e72d",
+  "repository": "lean4human/L4H-20261211-080526-C854-CayleyEquivalencePreservesMaximumLetter",
+  "reviewer_operation": "site-review-b-ZAQn2KZnpUvj4H0FoKZOu6ItznCyfBCfXIjyKpYWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal preamble on printed page 295 supplies the common pattern length and Conjecture Eight dot Seven on page 296 supplies the implication and its direction. The packed word definition on page 278 and the scattered containment and avoidance definitions on page 280 fix the counted objects. The later restatement on page 293 explicitly ranges over every nonnegative host length, with counts summed over all host maxima. The four clauses check those ingredients against continuous excerpts of the frozen manuscript and Lean file, including the empty word convention.",
+  "source_digest": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e",
+  "target_id": "proposition"
+}
