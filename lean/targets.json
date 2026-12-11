@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080526-C854-CayleyEquivalencePreservesMaximumLetter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a Cayley pattern $p$ and each nonnegative integer $n$, let $A_p(n)$ be the total number of length-$n$ Cayley permutations that avoid $p$, counting hosts of every possible maximum.\n\nFor every nonnegative integer $m$ and every pair of Cayley patterns $p,q$ of length $m$, does the following implication hold?\n$$\n\\bigl(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ A_p(n)=A_q(n)\\bigr)\n\\ \\Longrightarrow\\ \\max(p)=\\max(q).\n$$",
+          "title": "Does Cayley equivalence preserve the largest pattern letter?",
+          "value": "The conjecture asks whether the full sequence of avoidance totals determines the size of the alphabet used by a Cayley pattern of a given length."
+        },
+        "zh": {
+          "statement": "给定 Cayley 模式 $p$ 和非负整数 $n$，令 $A_p(n)$ 为长度为 $n$ 且规避 $p$ 的 Cayley 排列总数，计入所有可能的宿主最大字母。\n\n对任意非负整数 $m$ 和任意一对长度均为 $m$ 的 Cayley 模式 $p,q$，下列蕴含是否成立？\n$$\n\\bigl(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ A_p(n)=A_q(n)\\bigr)\n\\ \\Longrightarrow\\ \\max(p)=\\max(q).\n$$",
+          "title": "Cayley 等价是否保持模式的最大字母？",
+          "value": "该猜想询问，对长度给定的 Cayley 模式，能否由各长度下的规避总数序列确定模式所用字母的个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Cerbai",
+          "Anders Claesson",
+          "Dana C. Ernst",
+          "Hannah Golab"
+        ],
+        "locator": "Section Eight, Conjecture Eight dot Seven, printed page 296. See the preamble on printed page 295 for the common pattern length.",
+        "path": "README.md",
+        "prior_credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst, and Hannah Golab posed this conjecture in their joint paper. They also proved on printed page 295 that equality of the avoider counts for every exact host maximum at every host length forces the two pattern maxima to agree.",
+        "revision": "912d27547cac3709b6508d33b4420d7f0c2f5a41",
+        "sha256": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e"
+      },
+      "state": "preparing",
+      "target_digest": "7db781aac73b3cf7b35a1d88d37fa92606a09535c9bad19003e28edc6f338164"
+    }
+  }
 }
