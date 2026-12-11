@@ -24,6 +24,30 @@
           "value": "该猜想询问，对长度给定的 Cayley 模式，能否由各长度下的规避总数序列确定模式所用字母的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "At length zero the sole Cayley word has maximum zero. Every host contains the empty pattern, and the empty host avoids each nonempty pattern.",
+        "correspondence": {
+          "conclusion": "The largest letters of the two patterns are equal. The conclusion is expressed by equality of their alphabet size projections.",
+          "correspondence": "Shift the finite labels up by one to recover positive letters and positions. The finite avoider subtype counts the same hosts as the paper.",
+          "definitions": "Section Three gives packed positive words. Section Four gives occurrence by an order isomorphic subsequence, avoidance by absence of occurrence, and equivalence by total avoidance counts.",
+          "hypotheses": "Both patterns have the same natural length. Their total avoidance counts agree for every nonnegative host length.",
+          "reviewer": "site-review-b-ZAQn2KZnpUvj4H0FoKZOu6ItznCyfBCfXIjyKpYWI",
+          "scope": "The target formalizes the independently stated Conjecture Eight dot Seven in the journal version. The paper’s exact maximum result and its adjacent inequality conjecture have separate scopes.",
+          "source_statement": "Conjecture Eight dot Seven on printed page 296 asks whether Cayley equivalent patterns have the same maximum. The preceding page’s preamble specifies the common length."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. Its mathematical ingredients are finite ordinals, surjectivity, strictly monotone maps, and natural cardinality.",
+        "domains": "Pattern lengths and host lengths are natural numbers. Each word uses all letters of one finite initial interval.",
+        "evidence": {
+          "audit_sha256": "a8d5416bd4577f400297ec3b7b42bd499b0a1396d20759a38a075a54c203671e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8cf62fb4a1399b97622b5ae0994f6e5ab66125fa508281de2eefd117e08e72d"
+        },
+        "nonvacuity": "Every natural length has a Cayley word and each diagonal pair satisfies the premise. Every avoider cardinality belongs to a finite type because its alphabet size is bounded by its length.",
+        "preparer": "site-publication-912d27547cac3709b6508d33b4420d7f0c2f5a41",
+        "reviewer": "site-review-b-ZAQn2KZnpUvj4H0FoKZOu6ItznCyfBCfXIjyKpYWI",
+        "source_sha256": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e",
+        "target_digest": "7db781aac73b3cf7b35a1d88d37fa92606a09535c9bad19003e28edc6f338164"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "912d27547cac3709b6508d33b4420d7f0c2f5a41",
         "sha256": "0273f3f680fe8529cd0ed0215889e0cc1c12932945f96ba915967ae285edf14e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7db781aac73b3cf7b35a1d88d37fa92606a09535c9bad19003e28edc6f338164"
     }
   }
